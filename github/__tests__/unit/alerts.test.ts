@@ -1,4 +1,4 @@
-import { GitHubAlertsClient } from '../../src/alerts.js';
+import { GitHubAlertsClient, GitHubSecurityApiError } from '../../src/alerts.js';
 import { MockHttpClient, MockLogger } from '../../../backups/__tests__/test-helpers.js';
 
 describe('GitHubAlertsClient', () => {
@@ -93,6 +93,30 @@ describe('GitHubAlertsClient', () => {
       const generator = client.listOwnedRepos();
       await expect(generator.next()).rejects.toThrow('Bad credentials');
     });
+
+    it('throws a GitHubSecurityApiError when the response body is not JSON', async () => {
+      http.setResponse(
+        'GET',
+        'https://api.github.com/user/repos?per_page=100&page=1&type=owner&sort=full_name',
+        {
+          statusCode: 502,
+          body: '<html><body>502 Bad Gateway</body></html>',
+        },
+      );
+
+      const error = await client
+        .listOwnedRepos()
+        .next()
+        .catch((caught) => caught);
+
+      expect(error).toBeInstanceOf(GitHubSecurityApiError);
+      expect(error.message).toBe('Unexpected response from GitHub API');
+      expect(error.statusCode).toBe(502);
+      expect(logger.messages).toContainEqual({
+        level: 'ERROR',
+        message: 'Invalid JSON response from GitHub API',
+      });
+    });
   });
 
   describe('listDependabotAlerts', () => {
@@ -185,6 +209,28 @@ describe('GitHubAlertsClient', () => {
 
       expect(alerts).toHaveLength(0);
     });
+
+    it('throws a GitHubSecurityApiError when the response body is not JSON', async () => {
+      http.setResponse(
+        'GET',
+        'https://api.github.com/repos/garretpatten/api/dependabot/alerts?state=open&per_page=100',
+        {
+          statusCode: 503,
+          body: '<html><body>503 Service Unavailable</body></html>',
+        },
+      );
+
+      const error = await client.listDependabotAlerts('garretpatten/api').catch((caught) => caught);
+
+      expect(error).toBeInstanceOf(GitHubSecurityApiError);
+      expect(error.message).toBe('Unexpected response from GitHub API');
+      expect(error.statusCode).toBe(503);
+      expect(logger.messages).toContainEqual({
+        level: 'ERROR',
+        message: 'Invalid JSON response from GitHub API',
+      });
+      expect(http.requests).toHaveLength(1);
+    });
   });
 
   describe('listCodeScanningAlerts', () => {
@@ -236,6 +282,30 @@ describe('GitHubAlertsClient', () => {
       expect(alerts[100].severity).toBe('unknown');
       expect(alerts[100].startLine).toBeNull();
       expect(http.requests.map((request) => request.url)).toEqual([firstUrl, secondUrl]);
+    });
+
+    it('throws a GitHubSecurityApiError when the response body is not JSON', async () => {
+      http.setResponse(
+        'GET',
+        'https://api.github.com/repos/garretpatten/api/code-scanning/alerts?state=open&per_page=100&page=1',
+        {
+          statusCode: 503,
+          body: '<html><body>503 Service Unavailable</body></html>',
+        },
+      );
+
+      const error = await client
+        .listCodeScanningAlerts('garretpatten/api')
+        .catch((caught) => caught);
+
+      expect(error).toBeInstanceOf(GitHubSecurityApiError);
+      expect(error.message).toBe('Unexpected response from GitHub API');
+      expect(error.statusCode).toBe(503);
+      expect(logger.messages).toContainEqual({
+        level: 'ERROR',
+        message: 'Invalid JSON response from GitHub API',
+      });
+      expect(http.requests).toHaveLength(1);
     });
   });
 

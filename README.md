@@ -228,8 +228,15 @@ npm run github:security-report
 
 ### Running Tests
 
+Tests cover the TypeScript `github/` module (the shell scripts are not covered
+by an automated suite yet). Vitest enforces coverage thresholds from
+`vitest.config.ts`, so coverage can only improve, not erode.
+
 ```bash
-npm test
+npm test              # run the Vitest suite
+npm run test:watch    # run Vitest in watch mode
+npm run test:coverage # run Vitest with coverage thresholds enforced
+npm run typecheck     # tsc --noEmit (includes the backups/ submodule src)
 ```
 
 ## 📋 Session Layouts

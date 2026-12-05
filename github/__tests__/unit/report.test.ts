@@ -136,6 +136,27 @@ describe('buildSecurityReport', () => {
     );
   });
 
+  it('renders code scanning alerts without a location when path or line is missing', () => {
+    const report = buildSecurityReport({
+      ...input,
+      repos: [
+        repoReport({
+          codeScanning: [
+            codeScanningAlert({ number: 2, path: '', startLine: null }),
+            codeScanningAlert({ number: 3, startLine: null }),
+          ],
+        }),
+      ],
+    });
+
+    expect(report).toContain(
+      '| [#2](https://github.com/garretpatten/api/security/code-scanning/1) | medium | js/xss | Cross-site scripting | CodeQL |  | 2025-02-01 |',
+    );
+    expect(report).toContain(
+      '| [#3](https://github.com/garretpatten/api/security/code-scanning/1) | medium | js/xss | Cross-site scripting | CodeQL | src/app.ts | 2025-02-01 |',
+    );
+  });
+
   it('marks archived and private repositories', () => {
     const report = buildSecurityReport({
       ...input,

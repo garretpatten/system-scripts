@@ -9,6 +9,12 @@ export default defineConfig({
       provider: 'v8',
       include: ['github/src/**'],
       exclude: ['node_modules/**', 'backups/dist/**'],
+      thresholds: {
+        statements: 90,
+        branches: 80,
+        functions: 95,
+        lines: 90,
+      },
     },
   },
 });
