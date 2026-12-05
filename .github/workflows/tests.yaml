@@ -7,6 +7,11 @@ on:
       - master
   pull_request:
 
+# Cancel superseded runs on the same branch when new commits arrive.
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -32,12 +37,14 @@ jobs:
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version-file: 'package.json'
+          cache: 'npm'
 
       - name: 'Install dependencies'
         run: npm ci
 
-      - name: 'Run tests'
-        run: npm test
+      # Coverage runs the thresholds in vitest.config.ts, gating erosion.
+      - name: 'Run tests with coverage'
+        run: npm run test:coverage
 
       - name: 'Type check'
         run: npm run typecheck

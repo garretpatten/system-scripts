@@ -51,7 +51,11 @@ metadata, CI and quality, and exceptions.
 - **`git-scripts/`** — `clone-all.sh`, `sync-all.sh`
 - **`github/`** — GitHub security report (TypeScript under `src/`, Vitest tests
   under `__tests__/`, `npm run github:security-report`; reuses shared runtime
-  helpers from the `backups/` submodule's `src/`)
+  helpers from the `backups/` submodule's `src/`). **Note:** the unit tests
+  under `github/__tests__/` also import test mocks from the submodule's
+  `backups/__tests__/test-helpers.ts` — a rename or removal there breaks this
+  suite at the next submodule pin bump, so check for usages here before
+  changing that file in `backup-manager`.
 - **`media-scripts/`** — `flatten-photos.sh`
 - **`tmux/`** — `setup-main.sh`, `setup-dev.sh`, `session-manager.sh`;
   shared helpers in `tmux-utils.sh`
