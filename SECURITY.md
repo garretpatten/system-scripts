@@ -40,4 +40,4 @@ Out of scope:
 
 Do not commit secrets, credentials, or sensitive personal data. Pull requests
 run automated security checks (Semgrep, Trufflehog) via the
-[security-checks](https://github.com/garretpatten/security-checks) workflow.
+[security-checks](https://github.com/excubatio/security-checks) workflow.

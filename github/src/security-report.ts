@@ -151,7 +151,7 @@ async function main(): Promise<void> {
 
   const config: SecurityReportConfig = {
     token: process.env.GITHUB_SECURITY_TOKEN || process.env.GITHUB_TOKEN || '',
-    username: process.env.GITHUB_SECURITY_USERNAME || 'garretpatten',
+    username: process.env.GITHUB_SECURITY_USERNAME || 'excubatio',
     outputDir:
       process.env.GITHUB_SECURITY_REPORT_DIR || process.env.HOME || process.env.USERPROFILE || '.',
     logDir: path.join(projectRoot, 'github', 'logs'),

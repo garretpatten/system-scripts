@@ -1,9 +1,9 @@
 # System Scripts
 
-[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/garretpatten/badge.svg)](https://hub.xerj.org/contributors/garretpatten)
+[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/excubatio/badge.svg)](https://hub.xerj.org/contributors/excubatio)
 
-[![License: MIT](https://img.shields.io/github/license/garretpatten/system-scripts?style=flat-square)](./LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/garretpatten/system-scripts/tests.yaml?branch=master&label=CI&logo=github&style=flat-square)](https://github.com/garretpatten/system-scripts/actions/workflows/tests.yaml)
+[![License: MIT](https://img.shields.io/github/license/excubatio/system-scripts?style=flat-square)](./LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/excubatio/system-scripts/tests.yaml?branch=master&label=CI&logo=github&style=flat-square)](https://github.com/excubatio/system-scripts/actions/workflows/tests.yaml)
 
 A collection of system administration and development workflow scripts for
 macOS/Linux environments. This repository is an **incubator**: it holds one-off
@@ -20,9 +20,9 @@ dedicated repository, and the in-repo copy is replaced by a pinned git
 submodule. Consumers keep the same entry points (npm scripts, shell wrappers,
 cron jobs); development moves to the graduated repository.
 
-| Module     | Status    | Graduated to                                                                             | Replaced by             |
-| ---------- | --------- | ---------------------------------------------------------------------------------------- | ----------------------- |
-| `backups/` | Graduated | [garretpatten/backup-manager](https://github.com/garretpatten/backup-manager) (Nov 2026) | submodule at `backups/` |
+| Module     | Status    | Graduated to                                                                       | Replaced by             |
+| ---------- | --------- | ---------------------------------------------------------------------------------- | ----------------------- |
+| `backups/` | Graduated | [excubatio/backup-manager](https://github.com/excubatio/backup-manager) (Nov 2026) | submodule at `backups/` |
 
 Graduation is not removal: `npm run backup:all` and friends still work here,
 executing inside the submodule. Bump the submodule pin deliberately, by pull
@@ -32,7 +32,7 @@ request, when you want newer backup releases.
 
 ```text
 system-scripts/
-├── backups/              # SUBMODULE → garretpatten/backup-manager
+├── backups/              # SUBMODULE → excubatio/backup-manager
 │   │                     # (TypeScript backup implementations, tests,
 │   │                     #  per-service shell wrappers, run-all.sh)
 │   ├── src/              # TypeScript backup implementations (submodule)
@@ -55,14 +55,14 @@ system-scripts/
 ### 📦 Backups (`backups/` — submodule)
 
 The backups module matured enough to graduate into its own repository:
-**[garretpatten/backup-manager](https://github.com/garretpatten/backup-manager)**.
+**[excubatio/backup-manager](https://github.com/excubatio/backup-manager)**.
 It is consumed here as a pinned git submodule at `backups/`, so every entry
 point keeps working unchanged — `npm run backup:all` and the individual
 `npm run backup:*` scripts execute inside the submodule, cron jobs and shell
 wrappers behave exactly as before, and the same root `.env` still feeds them.
 
 **What the module backs up** (see the
-[backup-manager README](https://github.com/garretpatten/backup-manager#readme)
+[backup-manager README](https://github.com/excubatio/backup-manager#readme)
 for full usage, configuration, and troubleshooting):
 
 - Code repositories: local zipped clones of all non-archived GitHub repos,
@@ -195,7 +195,7 @@ Enhanced tmux session management following bash and tmux best practices:
 These commands delegate into the `backups/` submodule; configuration comes
 from this repository's root `.env`, and logs land under `backups/logs/` as
 before. Full documentation lives in the
-[backup-manager README](https://github.com/garretpatten/backup-manager#readme).
+[backup-manager README](https://github.com/excubatio/backup-manager#readme).
 
 ```bash
 # Run all backups (code-local, code-gitlab, notion, bookmarks, obsidian-notes,
@@ -288,7 +288,7 @@ All scripts include comprehensive logging:
 
 ## 📚 Documentation
 
-- [Backups Documentation](https://github.com/garretpatten/backup-manager#readme)
+- [Backups Documentation](https://github.com/excubatio/backup-manager#readme)
   (the `backups/` submodule; also readable locally at `backups/README.md`)
 - [Configuration Documentation](configuration/README.md)
 - [GitHub Security Report Documentation](github/README.md)
@@ -307,7 +307,7 @@ When modifying scripts:
 5. Keep consistent code style
 
 Backups changes are made in
-[garretpatten/backup-manager](https://github.com/garretpatten/backup-manager);
+[excubatio/backup-manager](https://github.com/excubatio/backup-manager);
 bump this repository's submodule pin by pull request to consume a release.
 
 ## 📄 License

@@ -97,7 +97,7 @@ jobs:
         id: codeowners-enforcer
         # codeowners-enforcer v2.1.0
         # yamllint disable-line rule:line-length
-        uses: garretpatten/codeowners-enforcer@5bb1f64c86dca6b0d1cef1338c68f936c32996ac
+        uses: excubatio/codeowners-enforcer@5bb1f64c86dca6b0d1cef1338c68f936c32996ac
         with:
           changedFiles: ${{ steps.filelists.outputs.git_diff }}
           deletedFiles: ${{ steps.filelists.outputs.git_diff_deleted }}

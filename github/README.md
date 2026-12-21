@@ -47,7 +47,7 @@ cp .env.example .env
 - `GITHUB_SECURITY_TOKEN` — PAT used by this tool; falls back to `GITHUB_TOKEN`
   when empty (one of the two must be set)
 - `GITHUB_SECURITY_USERNAME` — profile label shown in the report header
-  (default: `garretpatten`)
+  (default: `excubatio`)
 - `GITHUB_SECURITY_REPORT_DIR` — directory for the generated report
   (default: `$HOME`)
 

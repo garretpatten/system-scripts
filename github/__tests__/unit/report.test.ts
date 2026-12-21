@@ -15,7 +15,7 @@ function dependabotAlert(overrides: Partial<DependabotAlert> = {}): DependabotAl
     vulnerableRange: '< 4.17.21',
     patchedVersion: '4.17.21',
     createdAt: '2020-08-15T00:00:00Z',
-    url: 'https://github.com/garretpatten/api/security/dependabot/1',
+    url: 'https://github.com/excubatio/api/security/dependabot/1',
     ...overrides,
   };
 }
@@ -31,15 +31,15 @@ function codeScanningAlert(overrides: Partial<CodeScanningAlert> = {}): CodeScan
     path: 'src/app.ts',
     startLine: 42,
     createdAt: '2025-02-01T00:00:00Z',
-    url: 'https://github.com/garretpatten/api/security/code-scanning/1',
+    url: 'https://github.com/excubatio/api/security/code-scanning/1',
     ...overrides,
   };
 }
 
 function repoReport(overrides: Partial<RepoAlertsReport> = {}): RepoAlertsReport {
   return {
-    fullName: 'garretpatten/api',
-    htmlUrl: 'https://github.com/garretpatten/api',
+    fullName: 'excubatio/api',
+    htmlUrl: 'https://github.com/excubatio/api',
     archived: false,
     isPrivate: false,
     dependabot: [],
@@ -52,7 +52,7 @@ function repoReport(overrides: Partial<RepoAlertsReport> = {}): RepoAlertsReport
 describe('buildSecurityReport', () => {
   const input = {
     generatedAt: new Date('2026-09-29T14:02:31Z'),
-    username: 'garretpatten',
+    username: 'excubatio',
   };
 
   it('renders the header with profile, generation date and alert counts', () => {
@@ -62,7 +62,7 @@ describe('buildSecurityReport', () => {
     });
 
     expect(report).toContain('# GitHub Security and Quality Report');
-    expect(report).toContain('- **Profile:** garretpatten');
+    expect(report).toContain('- **Profile:** excubatio');
     expect(report).toContain('- **Generated:** 2026-09-29 14:02:31 UTC');
     expect(report).toContain('- **Repositories scanned:** 1');
     expect(report).toContain('- **Open Dependabot alerts:** 1');
@@ -98,20 +98,20 @@ describe('buildSecurityReport', () => {
       ...input,
       repos: [
         repoReport({
-          fullName: 'garretpatten/beta',
-          htmlUrl: 'https://github.com/garretpatten/beta',
+          fullName: 'excubatio/beta',
+          htmlUrl: 'https://github.com/excubatio/beta',
           dependabot: [dependabotAlert()],
         }),
-        repoReport({ fullName: 'garretpatten/alpha' }),
+        repoReport({ fullName: 'excubatio/alpha' }),
       ],
     });
 
     const betaSection = report.indexOf(
-      '### [garretpatten/beta](https://github.com/garretpatten/beta)',
+      '### [excubatio/beta](https://github.com/excubatio/beta)',
     );
     const dependabotTable = report.indexOf('#### Dependabot alerts (1)');
     const cleanSection = report.indexOf('## Repositories with no open alerts');
-    const alphaItem = report.indexOf('- garretpatten/alpha');
+    const alphaItem = report.indexOf('- excubatio/alpha');
 
     expect(betaSection).toBeGreaterThan(0);
     expect(dependabotTable).toBeGreaterThan(betaSection);
@@ -126,13 +126,13 @@ describe('buildSecurityReport', () => {
     });
 
     expect(report).toContain(
-      '[#1](https://github.com/garretpatten/api/security/dependabot/1) | high | npm: lodash | Prototype pollution in lodash | 2020-08-15',
+      '[#1](https://github.com/excubatio/api/security/dependabot/1) | high | npm: lodash | Prototype pollution in lodash | 2020-08-15',
     );
     expect(report).toContain(
       '- #1 — advisory GHSA-abcd-abcd-abcd · CVE CVE-2020-8203 · manifest `package-lock.json` · vulnerable `< 4.17.21` · patched `4.17.21`',
     );
     expect(report).toContain(
-      '[#1](https://github.com/garretpatten/api/security/code-scanning/1) | medium | js/xss | Cross-site scripting | CodeQL | src/app.ts:42 | 2025-02-01',
+      '[#1](https://github.com/excubatio/api/security/code-scanning/1) | medium | js/xss | Cross-site scripting | CodeQL | src/app.ts:42 | 2025-02-01',
     );
   });
 
@@ -150,10 +150,10 @@ describe('buildSecurityReport', () => {
     });
 
     expect(report).toContain(
-      '| [#2](https://github.com/garretpatten/api/security/code-scanning/1) | medium | js/xss | Cross-site scripting | CodeQL |  | 2025-02-01 |',
+      '| [#2](https://github.com/excubatio/api/security/code-scanning/1) | medium | js/xss | Cross-site scripting | CodeQL |  | 2025-02-01 |',
     );
     expect(report).toContain(
-      '| [#3](https://github.com/garretpatten/api/security/code-scanning/1) | medium | js/xss | Cross-site scripting | CodeQL | src/app.ts | 2025-02-01 |',
+      '| [#3](https://github.com/excubatio/api/security/code-scanning/1) | medium | js/xss | Cross-site scripting | CodeQL | src/app.ts | 2025-02-01 |',
     );
   });
 
@@ -164,7 +164,7 @@ describe('buildSecurityReport', () => {
     });
 
     expect(report).toContain(
-      '### [garretpatten/api](https://github.com/garretpatten/api) (archived) (private)',
+      '### [excubatio/api](https://github.com/excubatio/api) (archived) (private)',
     );
   });
 
@@ -242,7 +242,7 @@ describe('summarizeAlerts', () => {
         ],
       }),
       repoReport({
-        fullName: 'garretpatten/other',
+        fullName: 'excubatio/other',
         dependabot: [dependabotAlert({ severity: 'low' })],
       }),
     ]);

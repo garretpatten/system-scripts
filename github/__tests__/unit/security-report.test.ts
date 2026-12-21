@@ -29,7 +29,7 @@ describe('SecurityReport', () => {
 
     config = {
       token: 'gh-token',
-      username: 'garretpatten',
+      username: 'excubatio',
       outputDir: '/home/user',
       logDir: '/logs',
     };
@@ -49,16 +49,16 @@ describe('SecurityReport', () => {
         statusCode: 200,
         body: JSON.stringify([
           {
-            full_name: 'garretpatten/api',
+            full_name: 'excubatio/api',
             name: 'api',
-            html_url: 'https://github.com/garretpatten/api',
+            html_url: 'https://github.com/excubatio/api',
             archived: false,
             private: false,
           },
           {
-            full_name: 'garretpatten/quiet',
+            full_name: 'excubatio/quiet',
             name: 'quiet',
-            html_url: 'https://github.com/garretpatten/quiet',
+            html_url: 'https://github.com/excubatio/quiet',
             archived: true,
             private: true,
           },
@@ -67,7 +67,7 @@ describe('SecurityReport', () => {
     );
     http.setResponse(
       'GET',
-      'https://api.github.com/repos/garretpatten/api/dependabot/alerts?state=open&per_page=100',
+      'https://api.github.com/repos/excubatio/api/dependabot/alerts?state=open&per_page=100',
       {
         statusCode: 200,
         body: JSON.stringify([
@@ -80,7 +80,7 @@ describe('SecurityReport', () => {
               severity: 'high',
               ghsa_id: 'GHSA-abcd',
             },
-            html_url: 'https://github.com/garretpatten/api/security/dependabot/7',
+            html_url: 'https://github.com/excubatio/api/security/dependabot/7',
             created_at: '2026-01-02T00:00:00Z',
           },
         ]),
@@ -88,7 +88,7 @@ describe('SecurityReport', () => {
     );
     http.setResponse(
       'GET',
-      'https://api.github.com/repos/garretpatten/quiet/dependabot/alerts?state=open&per_page=100',
+      'https://api.github.com/repos/excubatio/quiet/dependabot/alerts?state=open&per_page=100',
       {
         statusCode: 200,
         body: JSON.stringify([]),
@@ -96,7 +96,7 @@ describe('SecurityReport', () => {
     );
     http.setResponse(
       'GET',
-      'https://api.github.com/repos/garretpatten/api/code-scanning/alerts?state=open&per_page=100&page=1',
+      'https://api.github.com/repos/excubatio/api/code-scanning/alerts?state=open&per_page=100&page=1',
       {
         statusCode: 200,
         body: JSON.stringify([
@@ -110,7 +110,7 @@ describe('SecurityReport', () => {
             },
             tool: { name: 'CodeQL' },
             most_recent_instance: { location: { path: 'src/log.ts', start_line: 9 } },
-            html_url: 'https://github.com/garretpatten/api/security/code-scanning/3',
+            html_url: 'https://github.com/excubatio/api/security/code-scanning/3',
             created_at: '2026-03-04T00:00:00Z',
           },
         ]),
@@ -118,7 +118,7 @@ describe('SecurityReport', () => {
     );
     http.setResponse(
       'GET',
-      'https://api.github.com/repos/garretpatten/quiet/code-scanning/alerts?state=open&per_page=100&page=1',
+      'https://api.github.com/repos/excubatio/quiet/code-scanning/alerts?state=open&per_page=100&page=1',
       {
         statusCode: 403,
         body: JSON.stringify({
@@ -143,7 +143,7 @@ describe('SecurityReport', () => {
     expect(report).toContain('- **Open Dependabot alerts:** 1');
     expect(report).toContain('| **Total** | **1** | **1** | **2** |');
     expect(report).toContain(
-      '### [garretpatten/quiet](https://github.com/garretpatten/quiet) (archived) (private)',
+      '### [excubatio/quiet](https://github.com/excubatio/quiet) (archived) (private)',
     );
     expect(report).toContain('npm: minimist');
     expect(report).toContain('src/log.ts:9');

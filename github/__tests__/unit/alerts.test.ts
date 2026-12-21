@@ -26,9 +26,9 @@ describe('GitHubAlertsClient', () => {
           statusCode: 200,
           body: JSON.stringify([
             {
-              full_name: 'garretpatten/hello',
+              full_name: 'excubatio/hello',
               name: 'hello',
-              html_url: 'https://github.com/garretpatten/hello',
+              html_url: 'https://github.com/excubatio/hello',
               archived: false,
               private: true,
             },
@@ -43,8 +43,8 @@ describe('GitHubAlertsClient', () => {
 
       expect(repos).toHaveLength(1);
       expect(repos[0].name).toBe('hello');
-      expect(repos[0].fullName).toBe('garretpatten/hello');
-      expect(repos[0].htmlUrl).toBe('https://github.com/garretpatten/hello');
+      expect(repos[0].fullName).toBe('excubatio/hello');
+      expect(repos[0].htmlUrl).toBe('https://github.com/excubatio/hello');
       expect(repos[0].isPrivate).toBe(true);
       expect(repos[0].archived).toBe(false);
       expect(http.requests[0].headers).toEqual(tokenHeaders);
@@ -60,9 +60,9 @@ describe('GitHubAlertsClient', () => {
             body: JSON.stringify(
               page === 1
                 ? Array.from({ length: 100 }, (_, i) => ({
-                    full_name: `garretpatten/repo${i}`,
+                    full_name: `excubatio/repo${i}`,
                     name: `repo${i}`,
-                    html_url: `https://github.com/garretpatten/repo${i}`,
+                    html_url: `https://github.com/excubatio/repo${i}`,
                     archived: false,
                     private: false,
                   }))
@@ -122,9 +122,9 @@ describe('GitHubAlertsClient', () => {
   describe('listDependabotAlerts', () => {
     it('maps dependabot alerts with cursor pagination via the Link header', async () => {
       const firstUrl =
-        'https://api.github.com/repos/garretpatten/api/dependabot/alerts?state=open&per_page=100';
+        'https://api.github.com/repos/excubatio/api/dependabot/alerts?state=open&per_page=100';
       const secondUrl =
-        'https://api.github.com/repos/garretpatten/api/dependabot/alerts?state=open&per_page=100&after=curo2';
+        'https://api.github.com/repos/excubatio/api/dependabot/alerts?state=open&per_page=100&after=curo2';
 
       http.setResponse('GET', firstUrl, {
         statusCode: 200,
@@ -148,7 +148,7 @@ describe('GitHubAlertsClient', () => {
               first_patched_version: { identifier: '4.17.21' },
             },
             created_at: '2020-08-15T12:00:00Z',
-            html_url: 'https://github.com/garretpatten/api/security/dependabot/12',
+            html_url: 'https://github.com/excubatio/api/security/dependabot/12',
           },
         ]),
         headers: { link: `<${secondUrl}>; rel="next"` },
@@ -158,7 +158,7 @@ describe('GitHubAlertsClient', () => {
         body: JSON.stringify([]),
       });
 
-      const alerts = await client.listDependabotAlerts('garretpatten/api');
+      const alerts = await client.listDependabotAlerts('excubatio/api');
 
       expect(alerts).toHaveLength(1);
       expect(alerts[0]).toEqual({
@@ -174,7 +174,7 @@ describe('GitHubAlertsClient', () => {
         vulnerableRange: '< 4.17.21',
         patchedVersion: '4.17.21',
         createdAt: '2020-08-15T12:00:00Z',
-        url: 'https://github.com/garretpatten/api/security/dependabot/12',
+        url: 'https://github.com/excubatio/api/security/dependabot/12',
       });
       expect(http.requests.map((request) => request.url)).toEqual([firstUrl, secondUrl]);
     });
@@ -182,14 +182,14 @@ describe('GitHubAlertsClient', () => {
     it('stops without a link header', async () => {
       http.setResponse(
         'GET',
-        'https://api.github.com/repos/garretpatten/api/dependabot/alerts?state=open&per_page=100',
+        'https://api.github.com/repos/excubatio/api/dependabot/alerts?state=open&per_page=100',
         {
           statusCode: 200,
           body: JSON.stringify([]),
         },
       );
 
-      const alerts = await client.listDependabotAlerts('garretpatten/api');
+      const alerts = await client.listDependabotAlerts('excubatio/api');
 
       expect(alerts).toHaveLength(0);
       expect(http.requests).toHaveLength(1);
@@ -198,14 +198,14 @@ describe('GitHubAlertsClient', () => {
     it('encodes owner and repo path segments', async () => {
       http.setResponse(
         'GET',
-        'https://api.github.com/repos/garretpatten/some%20repo/dependabot/alerts?state=open&per_page=100',
+        'https://api.github.com/repos/excubatio/some%20repo/dependabot/alerts?state=open&per_page=100',
         {
           statusCode: 200,
           body: JSON.stringify([]),
         },
       );
 
-      const alerts = await client.listDependabotAlerts('garretpatten/some repo');
+      const alerts = await client.listDependabotAlerts('excubatio/some repo');
 
       expect(alerts).toHaveLength(0);
     });
@@ -213,14 +213,14 @@ describe('GitHubAlertsClient', () => {
     it('throws a GitHubSecurityApiError when the response body is not JSON', async () => {
       http.setResponse(
         'GET',
-        'https://api.github.com/repos/garretpatten/api/dependabot/alerts?state=open&per_page=100',
+        'https://api.github.com/repos/excubatio/api/dependabot/alerts?state=open&per_page=100',
         {
           statusCode: 503,
           body: '<html><body>503 Service Unavailable</body></html>',
         },
       );
 
-      const error = await client.listDependabotAlerts('garretpatten/api').catch((caught) => caught);
+      const error = await client.listDependabotAlerts('excubatio/api').catch((caught) => caught);
 
       expect(error).toBeInstanceOf(GitHubSecurityApiError);
       expect(error.message).toBe('Unexpected response from GitHub API');
@@ -236,9 +236,9 @@ describe('GitHubAlertsClient', () => {
   describe('listCodeScanningAlerts', () => {
     it('maps code scanning alerts and paginates with page params', async () => {
       const firstUrl =
-        'https://api.github.com/repos/garretpatten/api/code-scanning/alerts?state=open&per_page=100&page=1';
+        'https://api.github.com/repos/excubatio/api/code-scanning/alerts?state=open&per_page=100&page=1';
       const secondUrl =
-        'https://api.github.com/repos/garretpatten/api/code-scanning/alerts?state=open&per_page=100&page=2';
+        'https://api.github.com/repos/excubatio/api/code-scanning/alerts?state=open&per_page=100&page=2';
 
       http.setResponse('GET', firstUrl, {
         statusCode: 200,
@@ -254,7 +254,7 @@ describe('GitHubAlertsClient', () => {
             tool: { name: 'CodeQL' },
             most_recent_instance: { location: { path: 'src/app.ts', start_line: 42 } },
             created_at: '2025-02-01T00:00:00Z',
-            html_url: 'https://github.com/garretpatten/api/security/code-scanning/' + i,
+            html_url: 'https://github.com/excubatio/api/security/code-scanning/' + i,
           })),
         ),
       });
@@ -267,12 +267,12 @@ describe('GitHubAlertsClient', () => {
             rule: { id: 'js/hardcoded-secret', description: 'Hardcoded secret' },
             tool: { name: 'CodeQL' },
             most_recent_instance: { location: { path: 'src/config.ts' } },
-            html_url: 'https://github.com/garretpatten/api/security/code-scanning/200',
+            html_url: 'https://github.com/excubatio/api/security/code-scanning/200',
           },
         ]),
       });
 
-      const alerts = await client.listCodeScanningAlerts('garretpatten/api');
+      const alerts = await client.listCodeScanningAlerts('excubatio/api');
 
       expect(alerts).toHaveLength(101);
       expect(alerts[0].severity).toBe('high');
@@ -287,7 +287,7 @@ describe('GitHubAlertsClient', () => {
     it('throws a GitHubSecurityApiError when the response body is not JSON', async () => {
       http.setResponse(
         'GET',
-        'https://api.github.com/repos/garretpatten/api/code-scanning/alerts?state=open&per_page=100&page=1',
+        'https://api.github.com/repos/excubatio/api/code-scanning/alerts?state=open&per_page=100&page=1',
         {
           statusCode: 503,
           body: '<html><body>503 Service Unavailable</body></html>',
@@ -295,7 +295,7 @@ describe('GitHubAlertsClient', () => {
       );
 
       const error = await client
-        .listCodeScanningAlerts('garretpatten/api')
+        .listCodeScanningAlerts('excubatio/api')
         .catch((caught) => caught);
 
       expect(error).toBeInstanceOf(GitHubSecurityApiError);
@@ -313,12 +313,12 @@ describe('GitHubAlertsClient', () => {
     it('returns the login from the /user response', async () => {
       http.setResponse('GET', 'https://api.github.com/user', {
         statusCode: 200,
-        body: JSON.stringify({ login: 'garretpatten' }),
+        body: JSON.stringify({ login: 'excubatio' }),
       });
 
       const login = await client.getAuthenticatedLogin();
 
-      expect(login).toBe('garretpatten');
+      expect(login).toBe('excubatio');
       expect(http.requests[0].headers).toEqual(tokenHeaders);
     });
 

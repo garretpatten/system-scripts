@@ -13,7 +13,7 @@ jobs:
   quality-checks:
     name: 'Linters'
     # yamllint disable-line rule:line-length
-    uses: garretpatten/quality-checks/.github/workflows/quality-checks.yaml@78294799f20fc78703fe62488a7d11a6903214b5 # v2
+    uses: excubatio/quality-checks/.github/workflows/quality-checks.yaml@78294799f20fc78703fe62488a7d11a6903214b5  # v2
     with:
       # Pull requests lint only the diff. Pushes to master additionally lint
       # the whole repository by diffing against the repo's root commit

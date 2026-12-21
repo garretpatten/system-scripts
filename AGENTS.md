@@ -2,15 +2,15 @@
 
 This repository holds **shell scripts** for macOS/Linux: **tmux** session
 helpers under `tmux/`, **backup** utilities under the `backups/` git submodule
-([backup-manager](https://github.com/garretpatten/backup-manager)), and
+([backup-manager](https://github.com/excubatio/backup-manager)), and
 **runtime configuration** helpers under `configuration/`. There is no
 application runtime; changes are almost always Bash and documentation, plus
 the TypeScript `github/` module.
 
 ## Repository standards
 
-[garretpatten/github-standards](https://github.com/garretpatten/github-standards) is the
-**canonical source of truth** for how every `garretpatten` repository must be structured
+[excubatio/github-standards](https://github.com/excubatio/github-standards) is the
+**canonical source of truth** for how every `excubatio` repository must be structured
 and maintained: license, security policy, contributing, community files, README
 branding, CODEOWNERS, branch protection, pull requests, signed commits, Dependabot,
 dependency hygiene, secret hygiene, workflow permissions, action pinning, repository
@@ -18,9 +18,9 @@ metadata, CI and quality, and exceptions.
 
 - **Before starting any task**, read the current standards from the source of truth
   rather than from memory or a cached copy — they change over time. The standards index
-  is at <https://github.com/garretpatten/github-standards#standards-files>; fetch raw
+  is at <https://github.com/excubatio/github-standards#standards-files>; fetch raw
   files from
-  `https://raw.githubusercontent.com/garretpatten/github-standards/master/<standard>.md`
+  `https://raw.githubusercontent.com/excubatio/github-standards/master/<standard>.md`
   (via web fetch, `curl`, or `gh api`) and read every standard relevant to the task.
 - **While working**, apply the standards to every change: workflows, dependency files,
   community files, repository metadata, and commit practices must conform to the
@@ -30,7 +30,7 @@ metadata, CI and quality, and exceptions.
   summary. If an update would be large or ambiguous, propose it instead of applying it
   silently.
 - **Before finishing**, confirm the work satisfies the
-  [verification](https://github.com/garretpatten/github-standards/blob/master/verification.md)
+  [verification](https://github.com/excubatio/github-standards/blob/master/verification.md)
   standard and that local checks pass.
 - For a full compliance review, use the `github-audit` skill, which audits a repository
   against these standards and reports numbered findings.
@@ -38,7 +38,7 @@ metadata, CI and quality, and exceptions.
 ## Layout
 
 - **`backups/`** — **git submodule** pointing at
-  [garretpatten/backup-manager](https://github.com/garretpatten/backup-manager)
+  [excubatio/backup-manager](https://github.com/excubatio/backup-manager)
   (pinned; TypeScript backup implementations under `src/`, Vitest tests under
   `__tests__/`, thin shell wrappers per service, `run-all.sh` orchestrator).
   The backups module graduated from this repository in November 2026;
@@ -62,7 +62,7 @@ metadata, CI and quality, and exceptions.
 - **`.github/workflows/`** — PR quality checks (reusable workflow)
 
 See [README.md](README.md),
-[backup-manager's README](https://github.com/garretpatten/backup-manager#readme)
+[backup-manager's README](https://github.com/excubatio/backup-manager#readme)
 (readable locally at [backups/README.md](backups/README.md)),
 [configuration/README.md](configuration/README.md),
 [git-scripts/README.md](git-scripts/README.md),
